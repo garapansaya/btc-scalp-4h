@@ -8,7 +8,7 @@
 // long-only position:
 //
 //   CORE (trend sleeve): when the 10-minute return reaches +60 bps, buy up
-//   to 85% of equity (always leaving $150 cash so the scalp sleeve can keep
+//   to 90% of equity (always leaving $120 cash so the scalp sleeve can keep
 //   working). Hold for the ride: take profit at +250 bps, stop out at
 //   -80 bps, or exit if the 10-minute return turns to -100 bps.
 //
@@ -46,7 +46,7 @@ const SYMBOL = 'CBBTC';
 // Quote units (USDC, 6 decimals) per USDC.
 const UNIT = 1_000_000n;
 const MIN_BUY = 100n * UNIT; // $100 minimum buy notional
-const CASH_FLOOR = 150n * UNIT; // cash the core never spends
+const CASH_FLOOR = 120n * UNIT; // cash the core never spends
 const MAX_SLIPPAGE_BPS = 200; // generous: modelled slip + impact is far smaller
 
 // Core (trend) parameters, in basis points unless noted.
@@ -55,7 +55,7 @@ const CORE_ENTER_BPS = 60; // 10-min return that opens the core
 const CORE_EXIT_BPS = -100; // 10-min return that closes the core
 const CORE_TP_BPS = 250;
 const CORE_SL_BPS = -80;
-const CORE_FRACTION_BPS = 8500; // up to 85% of equity
+const CORE_FRACTION_BPS = 9000; // up to 90% of equity
 
 // Churn (scalp) parameters.
 const CHURN_SIZE = MIN_BUY; // $100, the minimum
